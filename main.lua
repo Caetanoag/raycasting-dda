@@ -25,9 +25,10 @@ function love.update(dt)
 	if love.keyboard.isDown("w") then
 		robotVelocity.y = -1
 	end
-	if robotVelocity.x ~= 0 and robotVelocity.y ~= 0 then
+	if not (robotVelocity.x == 0 and robotVelocity.y == 0) then
 		mainRobot:move(robotVelocity, dt)
 	end
+	robotVelocity = Vector2:new(0, 0)
 end
 
 function love.draw()
