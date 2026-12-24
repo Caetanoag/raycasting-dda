@@ -38,6 +38,17 @@ function Robot:draw(color)
 	love.graphics.push()
 	love.graphics.setColor(color)
 	love.graphics.rectangle("fill", self.position.x, self.position.y, self.hitbox.width, self.hitbox.width)
+
+	love.graphics.setColor({ 0, 1, 0, 0.7 })
+	local direction = math.atan2(self.velocity.y, self.velocity.x)
+	love.graphics.arc(
+		"fill",
+		self.position.x + self.hitbox.width / 2,
+		self.position.y + self.hitbox.width / 2,
+		self.hitbox.width * 3,
+		direction - self.fov / 2,
+		direction + self.fov / 2
+	)
 	love.graphics.pop()
 end
 
