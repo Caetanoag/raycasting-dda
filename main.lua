@@ -4,9 +4,22 @@ local Robot = require("src.Robot")
 
 love.graphics.setBackgroundColor({ 0.5, 0.5, 0.5, 1 })
 
+local cells = 10
+local worldMap = {}
+
+for y = 1, cells do
+	worldMap[y] = {}
+
+	for x = 1, cells do
+		local isBorder = x == 1 or x == cells or y == 1 or y == cells
+
+		worldMap[y][x] = isBorder and 1 or 0
+	end
+end
+
 local twoDimensionScreenWidth = love.graphics.getWidth() / 2
 local halfScreen = Vector2:new(twoDimensionScreenWidth / 2, twoDimensionScreenWidth / 2)
-local cellSize = twoDimensionScreenWidth / 10
+local cellSize = twoDimensionScreenWidth / cells
 local robotVelocity = Vector2:new(0, 0)
 local mainRobot = Robot:new(
 	halfScreen:clone(),
@@ -35,10 +48,15 @@ function love.update(dt)
 end
 
 function love.draw()
-	love.graphics.setColor({ 0, 0, 0, 1 })
-	for i = 0, twoDimensionScreenWidth - cellSize, cellSize do
-		for j = 0, twoDimensionScreenWidth - cellSize, cellSize do
-			love.graphics.rectangle("line", j, i, cellSize, cellSize)
+	for y, row in ipairs(worldMap) do
+		for x, cell in ipairs(row) do
+			if cell == 1 then
+				love.graphics.setColor(0, 0, 0, 1)
+			else
+				love.graphics.setColor(0.7, 0.7, 0.7, 1)
+			end
+
+			love.graphics.rectangle("fill", (x - 1) * cellSize, (y - 1) * cellSize, cellSize, cellSize)
 		end
 	end
 	mainRobot:draw({ 0, 0, 1, 1 })
