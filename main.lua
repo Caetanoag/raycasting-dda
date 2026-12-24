@@ -4,9 +4,9 @@ local Robot = require("src.Robot")
 
 love.graphics.setBackgroundColor({ 0.5, 0.5, 0.5, 1 })
 
-local screenWidth = love.graphics.getWidth()
-local halfScreen = Vector2:new(screenWidth / 2, screenWidth / 2)
-local cellSize = screenWidth / 10
+local twoDimensionScreenWidth = love.graphics.getWidth() / 2
+local halfScreen = Vector2:new(twoDimensionScreenWidth / 2, twoDimensionScreenWidth / 2)
+local cellSize = twoDimensionScreenWidth / 10
 local robotVelocity = Vector2:new(0, 0)
 local mainRobot = Robot:new(
 	halfScreen:clone(),
@@ -36,8 +36,8 @@ end
 
 function love.draw()
 	love.graphics.setColor({ 0, 0, 0, 1 })
-	for i = 0, screenWidth, cellSize do
-		for j = 0, screenWidth, cellSize do
+	for i = 0, twoDimensionScreenWidth - cellSize, cellSize do
+		for j = 0, twoDimensionScreenWidth - cellSize, cellSize do
 			love.graphics.rectangle("line", j, i, cellSize, cellSize)
 		end
 	end
