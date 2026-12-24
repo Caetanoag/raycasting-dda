@@ -1,7 +1,9 @@
+local Vector2 = require("src.geometry.vector2")
 ---@class Robot
 ---@field position Vector2
 ---@field hitbox Rectangle
 ---@field speed number
+---@field velocity Vector2
 ---@field fov number
 ---Robot character. Has fov, speed and size.
 local Robot = {}
@@ -14,7 +16,10 @@ Robot.__index = Robot
 ---@param fov number
 ---@return Robot
 function Robot:new(position, hitbox, speed, fov)
-	return setmetatable({ position = position, hitbox = hitbox, speed = speed, fov = fov }, self)
+	return setmetatable(
+		{ position = position, hitbox = hitbox, speed = speed, fov = fov, velocity = Vector2:new(0, 0) },
+		self
+	)
 end
 
 ---Moves the robot
@@ -22,7 +27,8 @@ end
 ---@param dt number
 ---@return Vector2 newPosition
 function Robot:move(vect, dt)
-	self.position = self.position + (vect:normalize() * dt * self.speed)
+	self.velocity = vect:clone():normalize()
+	self.position = self.position + self.velocity * dt * self.speed
 	return self.position
 end
 
