@@ -9,7 +9,7 @@ local mainRobot = Robot:new(
 	halfScreen:clone(),
 	Rectangle:new(halfScreen:clone(), pixelSize * 10, pixelSize * 10),
 	pixelSize * 20,
-	pixelSize * 3
+	math.rad(45)
 )
 
 function love.update(dt)
