@@ -45,7 +45,7 @@ function Robot:draw(color)
 		"fill",
 		self.position.x + self.hitbox.width / 2,
 		self.position.y + self.hitbox.width / 2,
-		self.hitbox.width * 3,
+		self.hitbox.width * 100,
 		direction - self.fov / 2,
 		direction + self.fov / 2
 	)
