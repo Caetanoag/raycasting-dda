@@ -16,7 +16,14 @@ for y = 1, cells do
 		worldMap[y][x] = isBorder and 1 or 0
 	end
 end
-
+worldMap[4][3] = 1
+worldMap[4][8] = 1
+worldMap[7][3] = 1
+worldMap[8][4] = 1
+worldMap[8][5] = 1
+worldMap[8][6] = 1
+worldMap[8][7] = 1
+worldMap[7][8] = 1
 local twoDimensionScreenWidth = love.graphics.getWidth() / 2
 local halfScreen = Vector2:new(twoDimensionScreenWidth / 2, twoDimensionScreenWidth / 2)
 local cellSize = twoDimensionScreenWidth / cells
