@@ -3,7 +3,7 @@ local Rectangle = require("src.geometry.rectangle")
 local Robot = require("src.Robot")
 
 local halfScreen = Vector2:new(love.graphics.getWidth() / 2, love.graphics.getHeight() / 2)
-local pixelSize = love.graphics.getWidth() * 0.01
+local pixelSize = love.graphics.getWidth() * 0.005
 local robotVelocity = Vector2:new(0, 0)
 local mainRobot = Robot:new(
 	halfScreen:clone(),
@@ -32,5 +32,6 @@ function love.update(dt)
 end
 
 function love.draw()
+	love.graphics.setBackgroundColor({ 0.5, 0.5, 0.5, 1 })
 	mainRobot:draw({ 0, 0, 1, 1 })
 end
