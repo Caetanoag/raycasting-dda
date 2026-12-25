@@ -33,9 +33,10 @@ local mainRobot = Robot:new(
 	halfScreen:clone(),
 	Rectangle:new(halfScreen:clone(), cellSize * 0.2, cellSize * 0.2),
 	cellSize,
-	math.rad(15)
+	math.rad(45)
 )
 
+local rayCount = 10
 local caster = Raycaster:new(worldMap, cellSize)
 
 function love.update(dt)
@@ -54,7 +55,16 @@ function love.update(dt)
 	if not (robotVelocity.x == 0 and robotVelocity.y == 0) then
 		mainRobot:move(robotVelocity, dt)
 	end
-	mainRobot.rayEnd = caster:getFirstCollisionPoint(mainRobot.hitbox:center(), mainRobot:getDirection())
+	local rayAngleStep = mainRobot.fov / (rayCount - 1)
+	local rays = {}
+	local dir = mainRobot:getDirection()
+	local startingAngle = dir - mainRobot.fov / 2
+	for i = 0, rayCount - 1 do
+		local angle = startingAngle + i * rayAngleStep
+
+		rays[#rays + 1] = caster:getFirstCollisionPoint(mainRobot.hitbox:center(), angle)
+	end
+	mainRobot.rays = rays
 	robotVelocity = Vector2:new(0, 0)
 end
 
