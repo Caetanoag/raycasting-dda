@@ -35,7 +35,7 @@ function Raycaster:getEndPoint(start, angle)
 	end
 
 	if direction.y > 0 then
-		ty = (width - start.y) / direction.y
+		ty = (height - start.y) / direction.y
 	elseif direction.y < 0 then
 		ty = -start.y / direction.y
 	end
