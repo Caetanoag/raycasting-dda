@@ -44,6 +44,7 @@ end
 function Robot:draw(color)
 	love.graphics.push()
 	love.graphics.setColor(color)
+	love.graphics.setLineWidth(self.hitbox.width * 0.2)
 	love.graphics.rectangle("fill", self.position.x, self.position.y, self.hitbox.width, self.hitbox.width)
 
 	love.graphics.setColor({ 0, 1, 0, 0.7 })
