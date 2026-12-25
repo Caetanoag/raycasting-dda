@@ -28,27 +28,14 @@ love .
 
 A window should open and you will be able to interact with the demonstration.
 
-## Controlling the Robot:
+## Robot Controls
 
-
-### Movementation
-
-| Action     | Key |
-|------------|-----|
-| Move Up    | `w` |
-| Move Down  | `s` |
-| Move Left  | `a` |
-| Move Right | `d` |
-
-### FOV and Rays Count
-
-| Action     | Key |
-|------------|-----|
-| FOV Up     | `e` |
-| FOV Down   | `q` |
-| Rays Up    | `f` |
-| Rays Down  | `g` |
-
+| Movement | Key | Raycasting | Key |
+|----------|:---:|------------|:---:|
+| Move Up | `W` | Increase FOV | `E` |
+| Move Down | `S` | Decrease FOV | `Q` |
+| Move Left | `A` | Increase Ray Count | `F` |
+| Move Right | `D` | Decrease Ray Count | `G` |
 
 ## License
 
