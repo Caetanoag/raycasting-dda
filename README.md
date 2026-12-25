@@ -30,11 +30,11 @@ A window should open and you will be able to interact with the demonstration.
 
 ## Robot Controls
 
-| Movement | Key | Raycasting | Key |
-|----------|:---:|------------|:---:|
-| Move Up | `W` | Increase FOV | `E` |
-| Move Down | `S` | Decrease FOV | `Q` |
-| Move Left | `A` | Increase Ray Count | `F` |
+| Movement   | Key | Raycasting         | Key |
+|------------|:---:|--------------------|:---:|
+| Move Up    | `W` | Increase FOV       | `E` |
+| Move Down  | `S` | Decrease FOV       | `Q` |
+| Move Left  | `A` | Increase Ray Count | `F` |
 | Move Right | `D` | Decrease Ray Count | `G` |
 
 ## License
