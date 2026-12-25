@@ -1,7 +1,7 @@
 local Vector2 = require("src.geometry.vector2")
 local Rectangle = require("src.geometry.rectangle")
 local Robot = require("src.Robot")
-
+local Fonts = require("src.gui.fonts")
 local Raycaster = require("src.raycaster")
 love.graphics.setBackgroundColor({ 0.5, 0.5, 0.5, 1 })
 
@@ -25,7 +25,7 @@ worldMap[8][5] = true
 worldMap[8][6] = true
 worldMap[8][7] = true
 worldMap[7][8] = true
-local twoDimensionScreenWidth = love.graphics.getWidth() / 2
+local twoDimensionScreenWidth = love.graphics.getWidth()
 local halfScreen = Vector2:new(twoDimensionScreenWidth / 2, twoDimensionScreenWidth / 2)
 local cellSize = twoDimensionScreenWidth / cells
 local robotVelocity = Vector2:new(0, 0)
@@ -81,4 +81,12 @@ function love.draw()
 		end
 	end
 	mainRobot:draw({ 0, 0, 1, 1 })
+	love.graphics.setColor({ 1, 1, 1, 1 })
+	local headerText = love.graphics.newText(
+		Fonts.michroma.medium,
+		string.format("Total Rays: %d | fov: %dº", rayCount, math.deg(mainRobot.fov))
+	)
+	love.graphics.draw(headerText, halfScreen.x - headerText:getWidth() / 2, 10)
+	local footerText = love.graphics.newText(Fonts.michroma.medium, "DDA Raycasting")
+	love.graphics.draw(footerText, halfScreen.x - footerText:getWidth() / 2, 550)
 end
