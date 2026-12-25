@@ -5,6 +5,7 @@ local Vector2 = require("src.geometry.vector2")
 ---@field speed number
 ---@field velocity Vector2
 ---@field fov number
+---@field rayEnd Vector2
 ---Robot character. Has fov, speed and size.
 local Robot = {}
 Robot.__index = Robot
@@ -29,9 +30,15 @@ end
 function Robot:move(vect, dt)
 	self.velocity = vect:clone():normalize()
 	self.position = self.position + self.velocity * dt * self.speed
+	self.hitbox.position = self.position
 	return self.position
 end
 
+---Returns the direction the robot is facing
+---@return number
+function Robot:getDirection()
+	return math.atan2(self.velocity.y, self.velocity.x)
+end
 ---Draws the robot
 ---@param color table<number>
 function Robot:draw(color)
@@ -40,16 +47,7 @@ function Robot:draw(color)
 	love.graphics.rectangle("fill", self.position.x, self.position.y, self.hitbox.width, self.hitbox.width)
 
 	love.graphics.setColor({ 0, 1, 0, 0.7 })
-	local direction = math.atan2(self.velocity.y, self.velocity.x)
-	love.graphics.arc(
-		"fill",
-		self.position.x + self.hitbox.width / 2,
-		self.position.y + self.hitbox.width / 2,
-		self.hitbox.width * 100,
-		direction - self.fov / 2,
-		direction + self.fov / 2
-	)
+	love.graphics.line(self.hitbox:center().x, self.hitbox:center().y, self.rayEnd.x, self.rayEnd.y)
 	love.graphics.pop()
 end
-
 return Robot
