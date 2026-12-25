@@ -43,4 +43,57 @@ function Raycaster:getEndPoint(start, angle)
 	return start + direction * math.min(ty, tx)
 end
 
+function Raycaster:getFirstCollisionPoint(start, angle)
+	local maxEndPoint = self:getEndPoint(start, angle)
+
+	local direction = Vector2:new(math.cos(angle), math.sin(angle))
+	local rx, ry = math.floor(start.x / self.unit) + 1, math.floor(start.y / self.unit) + 1
+
+	if not self.map[ry] or self.map[ry][rx] == nil then
+		return start
+	end
+
+	if self.map[ry][rx] then
+		return start
+	end
+	local deltaX = self.unit / math.abs(direction.x)
+	local deltaY = self.unit / math.abs(direction.y)
+
+	local stepX = direction.x < 0 and -1 or 1
+	local stepY = direction.y < 0 and -1 or 1
+	local sideDistX, sideDistY = math.huge, math.huge
+	if direction.x > 0 then
+		sideDistX = (rx * self.unit - start.x) / direction.x
+	elseif direction.x < 0 then
+		sideDistX = (((rx - 1) * self.unit) - start.x) / direction.x
+	end
+	if direction.y > 0 then
+		sideDistY = (ry * self.unit - start.y) / direction.y
+	elseif direction.y < 0 then
+		sideDistY = (((ry - 1) * self.unit) - start.y) / direction.y
+	end
+	local distance
+	while true do
+		if sideDistX < sideDistY then
+			distance = sideDistX
+			sideDistX = sideDistX + deltaX
+			rx = rx + stepX
+		else
+			distance = sideDistY
+			sideDistY = sideDistY + deltaY
+			ry = ry + stepY
+		end
+		if not self.map[ry] or self.map[ry][rx] == nil then
+			return maxEndPoint
+		end
+		if self.map[ry][rx] then
+			break
+		end
+	end
+	if not self.map[ry] or self.map[ry][rx] == nil then
+		return maxEndPoint
+	end
+	local endPoint = start + direction * distance
+	return endPoint
+end
 return Raycaster
