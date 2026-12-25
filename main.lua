@@ -29,17 +29,31 @@ local twoDimensionScreenWidth = love.graphics.getWidth()
 local halfScreen = Vector2:new(twoDimensionScreenWidth / 2, twoDimensionScreenWidth / 2)
 local cellSize = twoDimensionScreenWidth / cells
 local robotVelocity = Vector2:new(0, 0)
+local fov = 45
+local rayCount = 10
 local mainRobot = Robot:new(
 	halfScreen:clone(),
 	Rectangle:new(halfScreen:clone(), cellSize * 0.2, cellSize * 0.2),
 	cellSize,
-	math.rad(45)
+	math.rad(fov)
 )
 
-local rayCount = 10
 local caster = Raycaster:new(worldMap, cellSize)
 
 function love.update(dt)
+	if love.keyboard.isDown("q") then
+		fov = math.max(15, fov - 5)
+	end
+	if love.keyboard.isDown("e") then
+		fov = math.min(360, fov + 5)
+	end
+	mainRobot.fov = math.rad(fov)
+	if love.keyboard.isDown("f") then
+		rayCount = math.min(200, rayCount + 3)
+	end
+	if love.keyboard.isDown("g") then
+		rayCount = math.max(10, rayCount - 3)
+	end
 	if love.keyboard.isDown("a") then
 		robotVelocity.x = -1
 	end
