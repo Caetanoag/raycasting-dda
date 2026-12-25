@@ -5,7 +5,7 @@ local Vector2 = require("src.geometry.vector2")
 ---@field speed number
 ---@field velocity Vector2
 ---@field fov number
----@field rayEnd Vector2
+---@field rays Vector2[]
 ---Robot character. Has fov, speed and size.
 local Robot = {}
 Robot.__index = Robot
@@ -43,12 +43,17 @@ end
 ---@param color table<number>
 function Robot:draw(color)
 	love.graphics.push()
+	love.graphics.setColor({ 1, 1, 1, 1 })
+	for _, ray in pairs(self.rays) do
+		love.graphics.setColor({ 1, 1, 1, 1 })
+		love.graphics.line(self.hitbox:center().x, self.hitbox:center().y, ray.x, ray.y)
+		love.graphics.setColor({ 1, 0, 0, 1 })
+		love.graphics.circle("fill", ray.x, ray.y, self.hitbox.width * 0.3)
+	end
 	love.graphics.setColor(color)
 	love.graphics.setLineWidth(self.hitbox.width * 0.2)
 	love.graphics.rectangle("fill", self.position.x, self.position.y, self.hitbox.width, self.hitbox.width)
 
-	love.graphics.setColor({ 0, 1, 0, 0.7 })
-	love.graphics.line(self.hitbox:center().x, self.hitbox:center().y, self.rayEnd.x, self.rayEnd.y)
 	love.graphics.pop()
 end
 return Robot
