@@ -39,4 +39,4 @@ A window should open and you will be able to interact with the demonstration.
 
 ## License
 
-This project is distributed based on the MIT License.
+This project is distributed under the MIT License.
