@@ -54,7 +54,7 @@ function love.update(dt)
 	if not (robotVelocity.x == 0 and robotVelocity.y == 0) then
 		mainRobot:move(robotVelocity, dt)
 	end
-	mainRobot.rayEnd = caster:getEndPoint(mainRobot.hitbox:center(), mainRobot:getDirection())
+	mainRobot.rayEnd = caster:getFirstCollisionPoint(mainRobot.hitbox:center(), mainRobot:getDirection())
 	robotVelocity = Vector2:new(0, 0)
 end
 
