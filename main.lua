@@ -5,26 +5,72 @@ local Fonts = require("src.gui.fonts")
 local Raycaster = require("src.raycaster")
 love.graphics.setBackgroundColor({ 0.5, 0.5, 0.5, 1 })
 
-local cells = 10
+local cells = 30
 local worldMap = {}
 
 for y = 1, cells do
 	worldMap[y] = {}
 
 	for x = 1, cells do
-		local isBorder = x == 1 or x == cells or y == 1 or y == cells
-
-		worldMap[y][x] = isBorder
+		worldMap[y][x] = x == 1 or x == cells or y == 1 or y == cells
 	end
 end
-worldMap[4][3] = true
-worldMap[4][8] = true
-worldMap[7][3] = true
-worldMap[8][4] = true
-worldMap[8][5] = true
-worldMap[8][6] = true
-worldMap[8][7] = true
-worldMap[7][8] = true
+
+local function fill(x1, y1, x2, y2, occupied)
+	for y = y1, y2 do
+		for x = x1, x2 do
+			worldMap[y][x] = occupied
+		end
+	end
+end
+
+local function room(x1, y1, x2, y2)
+	fill(x1, y1, x2, y1, true)
+	fill(x1, y2, x2, y2, true)
+	fill(x1, y1, x1, y2, true)
+	fill(x2, y1, x2, y2, true)
+end
+
+-- Northwest rooms
+room(3, 3, 12, 11)
+fill(7, 11, 8, 11, false)
+fill(3, 7, 12, 7, true)
+fill(5, 7, 6, 7, false)
+
+-- Northeast room
+room(19, 3, 28, 11)
+fill(22, 11, 23, 11, false)
+
+-- Northeast furniture
+fill(21, 5, 21, 8, true)
+fill(25, 5, 26, 5, true)
+
+-- Southwest warehouse
+room(3, 19, 12, 28)
+fill(7, 19, 8, 19, false)
+
+-- Storage shelves
+fill(5, 21, 5, 26, true)
+fill(10, 21, 10, 26, true)
+
+-- Southeast room
+room(19, 19, 28, 28)
+fill(22, 19, 23, 19, false)
+
+-- Interior obstacles
+fill(21, 22, 23, 23, true)
+fill(25, 25, 26, 26, true)
+
+-- Central pillars
+fill(13, 13, 14, 14, true)
+fill(17, 13, 18, 14, true)
+fill(13, 17, 14, 18, true)
+fill(17, 17, 18, 18, true)
+
+-- Corridor obstacles
+fill(15, 4, 16, 6, true)
+fill(15, 25, 16, 27, true)
+
 local twoDimensionScreenWidth = love.graphics.getWidth()
 local halfScreen = Vector2:new(twoDimensionScreenWidth / 2, twoDimensionScreenWidth / 2)
 local cellSize = twoDimensionScreenWidth / cells
