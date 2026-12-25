@@ -3,7 +3,7 @@
 [![MIT license](https://img.shields.io/badge/License-MIT-blue.svg)](https://lbesson.mit-license.org/)
 ![Maintainer](https://img.shields.io/badge/maintainer-caetanoag-blue)
 
-Implementation of DDA Raycast algorithm based on [this article](https://lodev.org/cgtutor/raycasting.html). That project was just a learning project, but will serve as a base for future, more ambitious projects involving Robotics and Graphics Programming, such as 2.5D engines and LiDAR Simulations.
+Implementation of DDA Raycast algorithm based on [this article](https://lodev.org/cgtutor/raycasting.html). This is just a learning project, but will serve as a base for future, more ambitious projects involving Robotics and Graphics Programming, such as 2.5D engines and LiDAR Simulations.
 
 !["Image preview showing the map and some rays"](assets/preview.png)
 ## Pre-requisites
