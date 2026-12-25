@@ -71,7 +71,7 @@ fill(17, 17, 18, 18, true)
 fill(15, 4, 16, 6, true)
 fill(15, 25, 16, 27, true)
 
-local twoDimensionScreenWidth = love.graphics.getWidth()
+local twoDimensionScreenWidth = 600
 local halfScreen = Vector2:new(twoDimensionScreenWidth / 2, twoDimensionScreenWidth / 2)
 local cellSize = twoDimensionScreenWidth / cells
 local robotVelocity = Vector2:new(0, 0)
@@ -129,6 +129,16 @@ function love.update(dt)
 end
 
 function love.draw()
+	local width, height = love.graphics.getDimensions()
+
+	local scale = math.min(width / twoDimensionScreenWidth, height / twoDimensionScreenWidth)
+
+	local offsetX = (width - twoDimensionScreenWidth * scale) / 2
+	local offsetY = (height - twoDimensionScreenWidth * scale) / 2
+
+	love.graphics.push()
+	love.graphics.translate(offsetX, offsetY)
+	love.graphics.scale(scale, scale)
 	for y, row in ipairs(worldMap) do
 		for x, cell in ipairs(row) do
 			if cell == true then
@@ -141,7 +151,7 @@ function love.draw()
 		end
 	end
 	mainRobot:draw({ 0, 0, 1, 1 })
-	love.graphics.setColor({ 1, 1, 1, 1 })
+	love.graphics.setColor({ 0.5, 0, 0.5, 1 })
 	local headerText = love.graphics.newText(
 		Fonts.michroma.medium,
 		string.format("Total Rays: %d | fov: %dº", rayCount, math.deg(mainRobot.fov))
@@ -149,4 +159,5 @@ function love.draw()
 	love.graphics.draw(headerText, halfScreen.x - headerText:getWidth() / 2, 10)
 	local footerText = love.graphics.newText(Fonts.michroma.medium, "DDA Raycasting")
 	love.graphics.draw(footerText, halfScreen.x - footerText:getWidth() / 2, 550)
+	love.graphics.pop()
 end
