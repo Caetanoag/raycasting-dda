@@ -79,8 +79,8 @@ local fov = 45
 local rayCount = 10
 local mainRobot = Robot:new(
 	halfScreen:clone(),
-	Rectangle:new(halfScreen:clone(), cellSize * 0.2, cellSize * 0.2),
-	cellSize,
+	Rectangle:new(halfScreen:clone(), cellSize * 0.6, cellSize * 0.6),
+	cellSize * 2,
 	math.rad(fov)
 )
 
