@@ -3,7 +3,7 @@ local Rectangle = require("src.geometry.rectangle")
 local Robot = require("src.Robot")
 local Fonts = require("src.gui.fonts")
 local Raycaster = require("src.raycaster")
-love.graphics.setBackgroundColor({ 0.5, 0.5, 0.5, 1 })
+love.graphics.setBackgroundColor(0, 0, 0, 1)
 
 local cells = 30
 local worldMap = {}
@@ -131,17 +131,24 @@ end
 function love.draw()
 	local width, height = love.graphics.getDimensions()
 
-	local scale = math.min(width / twoDimensionScreenWidth, height / twoDimensionScreenWidth)
+	local padding = 40
+	local virtualWidth = twoDimensionScreenWidth
+	local virtualHeight = twoDimensionScreenWidth + padding * 2
 
-	local offsetX = (width - twoDimensionScreenWidth * scale) / 2
-	local offsetY = (height - twoDimensionScreenWidth * scale) / 2
+	local scale = math.min(width / virtualWidth, height / virtualHeight)
+
+	local offsetX = (width - virtualWidth * scale) / 2
+	local offsetY = (height - virtualHeight * scale) / 2
 
 	love.graphics.push()
 	love.graphics.translate(offsetX, offsetY)
 	love.graphics.scale(scale, scale)
+
+	love.graphics.translate(0, padding)
+
 	for y, row in ipairs(worldMap) do
 		for x, cell in ipairs(row) do
-			if cell == true then
+			if cell then
 				love.graphics.setColor(0, 0, 0, 1)
 			else
 				love.graphics.setColor(0.7, 0.7, 0.7, 1)
@@ -150,14 +157,26 @@ function love.draw()
 			love.graphics.rectangle("fill", (x - 1) * cellSize, (y - 1) * cellSize, cellSize, cellSize)
 		end
 	end
+
 	mainRobot:draw({ 0, 0, 1, 1 })
-	love.graphics.setColor({ 0.5, 0, 0.5, 1 })
-	local headerText = love.graphics.newText(
-		Fonts.michroma.medium,
-		string.format("Total Rays: %d | fov: %dº", rayCount, math.deg(mainRobot.fov))
-	)
-	love.graphics.draw(headerText, halfScreen.x - headerText:getWidth() / 2, 10)
+
+	-- Restore the original vertical offset
+	love.graphics.translate(0, -padding)
+
+	love.graphics.setColor(1, 1, 1, 1)
+
+	local headerText =
+		love.graphics.newText(Fonts.michroma.medium, string.format("Rays: %d | FOV: %d°", rayCount, fov))
+
+	love.graphics.draw(headerText, (virtualWidth - headerText:getWidth()) / 2, (padding - headerText:getHeight()) / 2)
+
 	local footerText = love.graphics.newText(Fonts.michroma.medium, "DDA Raycasting")
-	love.graphics.draw(footerText, halfScreen.x - footerText:getWidth() / 2, 550)
+
+	love.graphics.draw(
+		footerText,
+		(virtualWidth - footerText:getWidth()) / 2,
+		virtualHeight - padding + (padding - footerText:getHeight()) / 2
+	)
+
 	love.graphics.pop()
 end
