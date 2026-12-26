@@ -54,32 +54,12 @@ local mainRobot = Robot:new(
 love.graphics.setBackgroundColor(0, 0, 0, 1)
 
 function love.update(dt)
-	if love.keyboard.isDown("q") then
-		fov = math.max(15, fov - 5)
-	end
-	if love.keyboard.isDown("e") then
-		fov = math.min(360, fov + 5)
-	end
-	mainRobot.fov = math.rad(fov)
-	if love.keyboard.isDown("f") then
-		rayCount = math.min(200, rayCount + 3)
-	end
-	if love.keyboard.isDown("g") then
-		rayCount = math.max(10, rayCount - 3)
-	end
-	if love.keyboard.isDown("a") then
-		robotVelocity.x = -1
-	end
-	if love.keyboard.isDown("d") then
-		robotVelocity.x = 1
-	end
-	if love.keyboard.isDown("s") then
-		robotVelocity.y = 1
-	end
-	if love.keyboard.isDown("w") then
-		robotVelocity.y = -1
-	end
-	if not (robotVelocity.x == 0 and robotVelocity.y == 0) then
+	local robotVelocity =
+		Vector2:new((love.keyboard.isDown("d") and 1 or 0) - (love.keyboard.isDown("a") and 1 or 0), (love.keyboard.isDown(
+			"s"
+		) and 1 or 0) - (love.keyboard.isDown("w") and 1 or 0))
+
+	if robotVelocity.x ~= 0 or robotVelocity.y ~= 0 then
 		mainRobot:move(robotVelocity, dt)
 	end
 	mainRobot.rays = caster:castFan(mainRobot.hitbox:center(), mainRobot:getDirection(), mainRobot.fov, rayCount)
