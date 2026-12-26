@@ -20,7 +20,7 @@ end
 function Raycaster:getEndPoint(start, angle)
 	local direction = Vector2:new(math.cos(angle), math.sin(angle))
 
-	local height = #self.world.map * self.world.cellWidth
+	local height = #self.world.map * self.world.cellHeight
 
 	local width = #self.world.map[1] * self.world.cellWidth
 
@@ -46,7 +46,7 @@ function Raycaster:getFirstCollisionPoint(start, angle)
 	local maxEndPoint = self:getEndPoint(start, angle)
 
 	local direction = Vector2:new(math.cos(angle), math.sin(angle))
-	local rx, ry = math.floor(start.x / self.world.cellWidth) + 1, math.floor(start.y / self.world.cellWidth) + 1
+	local rx, ry = math.floor(start.x / self.world.cellWidth) + 1, math.floor(start.y / self.world.cellHeight) + 1
 
 	if not self.world.map[ry] or self.world.map[ry][rx] == nil then
 		return start
@@ -56,7 +56,7 @@ function Raycaster:getFirstCollisionPoint(start, angle)
 		return start
 	end
 	local deltaX = self.world.cellWidth / math.abs(direction.x)
-	local deltaY = self.world.cellWidth / math.abs(direction.y)
+	local deltaY = self.world.cellHeight / math.abs(direction.y)
 
 	local stepX = direction.x < 0 and -1 or 1
 	local stepY = direction.y < 0 and -1 or 1
