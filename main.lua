@@ -6,15 +6,20 @@ local Robot = require("src.Robot")
 local Fonts = require("src.gui.fonts")
 local Raycaster = require("src.raycaster")
 local World = require("src.World")
-
+local Viewport = require("src.gui.viewport")
 --- ================= CONSTANTS =============================
 local CELLS = 30
-local VIRTUAL_WIDTH = 600
-local HALF_SCREEN = Vector2:new(VIRTUAL_WIDTH / 2, VIRTUAL_WIDTH / 2)
+local WORLD_SIZE = 600
+local PADDING = 40
 
+local viewport = Viewport:new(WORLD_SIZE, WORLD_SIZE + PADDING * 2)
+--- ================== TEXT OBJECTS ========================
+local headerText = love.graphics.newText(Fonts.michroma.medium)
+
+local footerText = love.graphics.newText(Fonts.michroma.medium, "DDA Raycasting")
 --- ================== WORLD MAP ============================
 
-local world = World:newSquare(CELLS, VIRTUAL_WIDTH, {
+local world = World:newSquare(CELLS, viewport.width, {
 	{ 0.6, 0.6, 0.6, 1 },
 	{ 0, 0, 0.7, 1 },
 	{ 0, 0, 0, 1 },
@@ -39,8 +44,8 @@ local robotVelocity = Vector2:new(0, 0)
 local fov = 45
 local rayCount = 10
 local mainRobot = Robot:new(
-	HALF_SCREEN:clone(),
-	Rectangle:new(HALF_SCREEN:clone(), world.cellWidth * 0.6, world.cellWidth * 0.6),
+	viewport:center():clone(),
+	Rectangle:new(viewport:center():clone(), world.cellWidth * 0.6, world.cellWidth * 0.6),
 	world.cellWidth * 2,
 	math.rad(fov)
 )
@@ -88,44 +93,28 @@ function love.update(dt)
 	mainRobot.rays = rays
 	robotVelocity = Vector2:new(0, 0)
 end
-
 function love.draw()
-	local width, height = love.graphics.getDimensions()
-
-	local padding = 40
-	local virtualHeight = VIRTUAL_WIDTH + padding * 2
-
-	local scale = math.min(width / VIRTUAL_WIDTH, height / virtualHeight)
-
-	local offsetX = (width - VIRTUAL_WIDTH * scale) / 2
-	local offsetY = (height - virtualHeight * scale) / 2
+	viewport:begin()
 
 	love.graphics.push()
-	love.graphics.translate(offsetX, offsetY)
-	love.graphics.scale(scale, scale)
+	love.graphics.translate(0, PADDING)
 
-	love.graphics.translate(0, padding)
 	world:draw()
-
 	mainRobot:draw({ 0, 0, 1, 1 })
 
-	-- Restore the original vertical offset
-	love.graphics.translate(0, -padding)
+	love.graphics.pop()
 
 	love.graphics.setColor(1, 1, 1, 1)
 
-	local headerText =
-		love.graphics.newText(Fonts.michroma.medium, string.format("Rays: %d | FOV: %d°", rayCount, fov))
+	headerText:set(string.format("Rays: %d | FOV: %d°", rayCount, fov))
 
-	love.graphics.draw(headerText, (VIRTUAL_WIDTH - headerText:getWidth()) / 2, (padding - headerText:getHeight()) / 2)
-
-	local footerText = love.graphics.newText(Fonts.michroma.medium, "DDA Raycasting")
+	love.graphics.draw(headerText, (viewport.width - headerText:getWidth()) / 2, (PADDING - headerText:getHeight()) / 2)
 
 	love.graphics.draw(
 		footerText,
-		(VIRTUAL_WIDTH - footerText:getWidth()) / 2,
-		virtualHeight - padding + (padding - footerText:getHeight()) / 2
+		(viewport.width - footerText:getWidth()) / 2,
+		viewport.height - PADDING + (PADDING - footerText:getHeight()) / 2
 	)
 
-	love.graphics.pop()
+	viewport:finish()
 end
