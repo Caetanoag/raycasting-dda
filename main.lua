@@ -31,7 +31,7 @@ world:fill(17, 13, 18, 14, World.Cell.OCCUPIED)
 
 --- ================== RAYCASTER =============================
 
-local caster = Raycaster:new(world.map, world.cellWidth)
+local caster = Raycaster:new(world)
 
 --- ==================== ROBOT ================================
 local robotVelocity = Vector2:new(0, 0)
