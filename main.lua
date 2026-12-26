@@ -13,6 +13,7 @@ local WORLD_SIZE = 600
 local PADDING = 40
 
 local viewport = Viewport:new(WORLD_SIZE, WORLD_SIZE + PADDING * 2)
+local worldCenter = Vector2:new(WORLD_SIZE / 2, WORLD_SIZE / 2)
 --- ================== TEXT OBJECTS ========================
 local headerText = love.graphics.newText(Fonts.michroma.medium)
 
@@ -44,8 +45,8 @@ local robotVelocity = Vector2:new(0, 0)
 local fov = 45
 local rayCount = 10
 local mainRobot = Robot:new(
-	viewport:center():clone(),
-	Rectangle:new(viewport:center():clone(), world.cellWidth * 0.6, world.cellWidth * 0.6),
+	worldCenter:clone(),
+	Rectangle:new(worldCenter, world.cellWidth * 0.6, world.cellWidth * 0.6),
 	world.cellWidth * 2,
 	math.rad(fov)
 )
