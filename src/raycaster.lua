@@ -67,9 +67,9 @@ function Raycaster:getFirstCollisionPoint(start, angle)
 		sideDistX = (((rx - 1) * self.world.cellWidth) - start.x) / direction.x
 	end
 	if direction.y > 0 then
-		sideDistY = (ry * self.world.cellWidth - start.y) / direction.y
+		sideDistY = (ry * self.world.cellHeight - start.y) / direction.y
 	elseif direction.y < 0 then
-		sideDistY = (((ry - 1) * self.world.cellWidth) - start.y) / direction.y
+		sideDistY = (((ry - 1) * self.world.cellHeight) - start.y) / direction.y
 	end
 	local distance
 	while true do
