@@ -81,16 +81,7 @@ function love.update(dt)
 	if not (robotVelocity.x == 0 and robotVelocity.y == 0) then
 		mainRobot:move(robotVelocity, dt)
 	end
-	local rayAngleStep = mainRobot.fov / (rayCount - 1)
-	local rays = {}
-	local dir = mainRobot:getDirection()
-	local startingAngle = dir - mainRobot.fov / 2
-	for i = 0, rayCount - 1 do
-		local angle = startingAngle + i * rayAngleStep
-
-		rays[#rays + 1] = caster:getFirstCollisionPoint(mainRobot.hitbox:center(), angle)
-	end
-	mainRobot.rays = rays
+	mainRobot.rays = caster:castFan(mainRobot.hitbox:center(), mainRobot:getDirection(), mainRobot.fov, rayCount)
 	robotVelocity = Vector2:new(0, 0)
 end
 function love.draw()

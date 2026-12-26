@@ -95,4 +95,29 @@ function Raycaster:getFirstCollisionPoint(start, angle)
 	local endPoint = start + direction * distance
 	return endPoint
 end
+---@param origin Vector2
+---@param direction number Radians
+---@param fov number Radians
+---@param rayCount integer
+---@return Vector2[]
+function Raycaster:castFan(origin, direction, fov, rayCount)
+	assert(rayCount >= 1)
+
+	if rayCount == 1 then
+		return {
+			self:getFirstCollisionPoint(origin, direction),
+		}
+	end
+
+	local rays = {}
+	local fullCircle = math.abs(fov - math.pi * 2) < 1e-9
+	local step = fov / (fullCircle and rayCount or rayCount - 1)
+	local start = direction - fov / 2
+
+	for i = 0, rayCount - 1 do
+		rays[#rays + 1] = self:getFirstCollisionPoint(origin, start + i * step)
+	end
+
+	return rays
+end
 return Raycaster
