@@ -19,6 +19,7 @@ local world = World:newSquare(CELLS, VIRTUAL_WIDTH, {
 	{ 0, 0, 0.7, 1 },
 	{ 0, 0, 0, 1 },
 })
+world:fill(1, 1, 30, 30, World.Cell.FREE)
 
 world:room(3, 3, 12, 11)
 world:fill(7, 11, 8, 11, World.Cell.FREE)
