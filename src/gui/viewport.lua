@@ -1,3 +1,4 @@
+local Vector2 = require("src.geometry.vector2")
 ---@class Viewport
 ---@field width number
 ---@field height number
@@ -28,4 +29,9 @@ function Viewport:finish()
 	love.graphics.pop()
 end
 
+---Gets the center of the viewport
+---@return Vector2
+function Viewport:center()
+	return Vector2:new(self.width / 2, self.height / 2)
+end
 return Viewport
