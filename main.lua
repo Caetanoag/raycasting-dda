@@ -1,90 +1,50 @@
+--- ================= IMPORTS ==============================
+
 local Vector2 = require("src.geometry.vector2")
 local Rectangle = require("src.geometry.rectangle")
 local Robot = require("src.Robot")
 local Fonts = require("src.gui.fonts")
 local Raycaster = require("src.raycaster")
-love.graphics.setBackgroundColor(0, 0, 0, 1)
+local World = require("src.World")
 
-local cells = 30
-local worldMap = {}
+--- ================= CONSTANTS =============================
+local CELLS = 30
+local VIRTUAL_WIDTH = 600
+local HALF_SCREEN = Vector2:new(VIRTUAL_WIDTH / 2, VIRTUAL_WIDTH / 2)
 
-for y = 1, cells do
-	worldMap[y] = {}
+--- ================== WORLD MAP ============================
 
-	for x = 1, cells do
-		worldMap[y][x] = x == 1 or x == cells or y == 1 or y == cells
-	end
-end
+local world = World:newSquare(CELLS, VIRTUAL_WIDTH, {
+	{ 0.6, 0.6, 0.6, 1 },
+	{ 0, 0, 0.7, 1 },
+	{ 0, 0, 0, 1 },
+})
 
-local function fill(x1, y1, x2, y2, occupied)
-	for y = y1, y2 do
-		for x = x1, x2 do
-			worldMap[y][x] = occupied
-		end
-	end
-end
+world:room(3, 3, 12, 11)
+world:fill(7, 11, 8, 11, World.Cell.FREE)
 
-local function room(x1, y1, x2, y2)
-	fill(x1, y1, x2, y1, true)
-	fill(x1, y2, x2, y2, true)
-	fill(x1, y1, x1, y2, true)
-	fill(x2, y1, x2, y2, true)
-end
+world:room(19, 3, 28, 11)
+world:fill(22, 11, 23, 11, World.Cell.FREE)
 
--- Northwest rooms
-room(3, 3, 12, 11)
-fill(7, 11, 8, 11, false)
-fill(3, 7, 12, 7, true)
-fill(5, 7, 6, 7, false)
+world:fill(13, 13, 14, 14, World.Cell.OCCUPIED)
+world:fill(17, 13, 18, 14, World.Cell.OCCUPIED)
 
--- Northeast room
-room(19, 3, 28, 11)
-fill(22, 11, 23, 11, false)
+--- ================== RAYCASTER =============================
 
--- Northeast furniture
-fill(21, 5, 21, 8, true)
-fill(25, 5, 26, 5, true)
+local caster = Raycaster:new(world.map, world.cellWidth)
 
--- Southwest warehouse
-room(3, 19, 12, 28)
-fill(7, 19, 8, 19, false)
-
--- Storage shelves
-fill(5, 21, 5, 26, true)
-fill(10, 21, 10, 26, true)
-
--- Southeast room
-room(19, 19, 28, 28)
-fill(22, 19, 23, 19, false)
-
--- Interior obstacles
-fill(21, 22, 23, 23, true)
-fill(25, 25, 26, 26, true)
-
--- Central pillars
-fill(13, 13, 14, 14, true)
-fill(17, 13, 18, 14, true)
-fill(13, 17, 14, 18, true)
-fill(17, 17, 18, 18, true)
-
--- Corridor obstacles
-fill(15, 4, 16, 6, true)
-fill(15, 25, 16, 27, true)
-
-local twoDimensionScreenWidth = 600
-local halfScreen = Vector2:new(twoDimensionScreenWidth / 2, twoDimensionScreenWidth / 2)
-local cellSize = twoDimensionScreenWidth / cells
+--- ==================== ROBOT ================================
 local robotVelocity = Vector2:new(0, 0)
 local fov = 45
 local rayCount = 10
 local mainRobot = Robot:new(
-	halfScreen:clone(),
-	Rectangle:new(halfScreen:clone(), cellSize * 0.6, cellSize * 0.6),
-	cellSize * 2,
+	HALF_SCREEN:clone(),
+	Rectangle:new(HALF_SCREEN:clone(), world.cellWidth * 0.6, world.cellWidth * 0.6),
+	world.cellWidth * 2,
 	math.rad(fov)
 )
-
-local caster = Raycaster:new(worldMap, cellSize)
+--- ============================================================
+love.graphics.setBackgroundColor(0, 0, 0, 1)
 
 function love.update(dt)
 	if love.keyboard.isDown("q") then
@@ -132,12 +92,11 @@ function love.draw()
 	local width, height = love.graphics.getDimensions()
 
 	local padding = 40
-	local virtualWidth = twoDimensionScreenWidth
-	local virtualHeight = twoDimensionScreenWidth + padding * 2
+	local virtualHeight = VIRTUAL_WIDTH + padding * 2
 
-	local scale = math.min(width / virtualWidth, height / virtualHeight)
+	local scale = math.min(width / VIRTUAL_WIDTH, height / virtualHeight)
 
-	local offsetX = (width - virtualWidth * scale) / 2
+	local offsetX = (width - VIRTUAL_WIDTH * scale) / 2
 	local offsetY = (height - virtualHeight * scale) / 2
 
 	love.graphics.push()
@@ -145,18 +104,7 @@ function love.draw()
 	love.graphics.scale(scale, scale)
 
 	love.graphics.translate(0, padding)
-
-	for y, row in ipairs(worldMap) do
-		for x, cell in ipairs(row) do
-			if cell then
-				love.graphics.setColor(0, 0, 0, 1)
-			else
-				love.graphics.setColor(0.7, 0.7, 0.7, 1)
-			end
-
-			love.graphics.rectangle("fill", (x - 1) * cellSize, (y - 1) * cellSize, cellSize, cellSize)
-		end
-	end
+	world:draw()
 
 	mainRobot:draw({ 0, 0, 1, 1 })
 
@@ -168,13 +116,13 @@ function love.draw()
 	local headerText =
 		love.graphics.newText(Fonts.michroma.medium, string.format("Rays: %d | FOV: %d°", rayCount, fov))
 
-	love.graphics.draw(headerText, (virtualWidth - headerText:getWidth()) / 2, (padding - headerText:getHeight()) / 2)
+	love.graphics.draw(headerText, (VIRTUAL_WIDTH - headerText:getWidth()) / 2, (padding - headerText:getHeight()) / 2)
 
 	local footerText = love.graphics.newText(Fonts.michroma.medium, "DDA Raycasting")
 
 	love.graphics.draw(
 		footerText,
-		(virtualWidth - footerText:getWidth()) / 2,
+		(VIRTUAL_WIDTH - footerText:getWidth()) / 2,
 		virtualHeight - padding + (padding - footerText:getHeight()) / 2
 	)
 
