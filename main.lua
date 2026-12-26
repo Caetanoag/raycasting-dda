@@ -25,16 +25,9 @@ local world = World:newSquare(CELLS, viewport.width, {
 	{ 0, 0, 0.7, 1 },
 	{ 0, 0, 0, 1 },
 })
-world:fill(1, 1, 30, 30, World.Cell.FREE)
+local warehouse = require("src.maps.warehouse")
 
-world:room(3, 3, 12, 11)
-world:fill(7, 11, 8, 11, World.Cell.FREE)
-
-world:room(19, 3, 28, 11)
-world:fill(22, 11, 23, 11, World.Cell.FREE)
-
-world:fill(13, 13, 14, 14, World.Cell.OCCUPIED)
-world:fill(17, 13, 18, 14, World.Cell.OCCUPIED)
+warehouse(world)
 
 --- ================== RAYCASTER =============================
 
@@ -54,10 +47,10 @@ local mainRobot = Robot:new(
 love.graphics.setBackgroundColor(0, 0, 0, 1)
 
 function love.update(dt)
-	local robotVelocity =
-		Vector2:new((love.keyboard.isDown("d") and 1 or 0) - (love.keyboard.isDown("a") and 1 or 0), (love.keyboard.isDown(
-			"s"
-		) and 1 or 0) - (love.keyboard.isDown("w") and 1 or 0))
+	local robotVelocity = Vector2:new(
+		(love.keyboard.isDown("d") and 1 or 0) - (love.keyboard.isDown("a") and 1 or 0),
+		(love.keyboard.isDown("s") and 1 or 0) - (love.keyboard.isDown("w") and 1 or 0)
+	)
 
 	if robotVelocity.x ~= 0 or robotVelocity.y ~= 0 then
 		mainRobot:move(robotVelocity, dt)
